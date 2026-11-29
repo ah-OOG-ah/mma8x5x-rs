@@ -75,6 +75,18 @@ where
             .map_err(Error::I2C)
     }
 
+    /// Sets the LNOISE bit.
+    #[allow(clippy::needless_return)]
+    #[allow(non_snake_case)]
+    pub fn setLowNoise(&mut self, lowNoise: bool) -> Result<(), Error<E>> {
+        let mut bits = self.ctrl_reg1.bits;
+        if lowNoise { bits |= BitFlags::LNOISE; } else { bits &= !BitFlags::LNOISE; }
+
+        self.write_reg(Register::CTRL_REG1, bits)?;
+        self.ctrl_reg1 = Config { bits };
+        return Ok(());
+    }
+
     /// Set output data rate in WAKE mode
     pub fn set_data_rate(&mut self, rate: OutputDataRate) -> Result<(), Error<E>> {
         let bits = self.ctrl_reg1.bits & !(BitFlags::ODR0 | BitFlags::ODR1 | BitFlags::ODR2);

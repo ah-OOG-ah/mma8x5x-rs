@@ -30,6 +30,7 @@ impl BitFlags {
 
     pub const ACTIVE: u8 = 1;
     pub const F_READ: u8 = 1 << 1;
+    pub const LNOISE: u8 = 1 << 2;
     pub const ASLP_RATE0: u8 = 1 << 6;
     pub const ASLP_RATE1: u8 = 1 << 7;
 
